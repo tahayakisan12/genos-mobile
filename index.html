@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#090e18">
+<title>GENOS MOBILE</title>
+<style>
+:root{--bg:#080d16;--panel:#111b2b;--panel2:#17243a;--cyan:#48d9f5;--gold:#ffbf55;--green:#57d69a;--red:#ff6677}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:#f5f8ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden;touch-action:pan-y}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.app{height:100dvh;min-height:320px;display:flex;flex-direction:column;gap:8px;padding:9px 12px 10px;max-width:1500px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 13px;border:1px solid #293951;border-radius:12px;background:linear-gradient(110deg,#1a2a40,#080d16 75%);flex-shrink:0}
+.brand{font-size:clamp(18px,3vw,26px);font-weight:950;letter-spacing:2px}.sub{font:700 8px ui-monospace,monospace;color:var(--cyan);letter-spacing:1.4px}
+.status{font:700 9px ui-monospace,monospace;color:var(--green);border:1px solid #285947;background:#10271f;border-radius:30px;padding:7px 10px}
+.top{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px;flex-shrink:0}
+.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid #2a3c56;border-radius:11px;padding:9px 11px;min-width:0}
+.kicker{font:800 9px ui-monospace,monospace;color:var(--cyan);letter-spacing:1px;margin-bottom:5px}
+select,input{font:700 13px system-ui;color:#fff;background:#0b1422;border:1px solid #3b506b;border-radius:7px;padding:7px;width:100%;outline:none}
+.tempoLine{display:flex;align-items:center;gap:9px}.bpm{font-size:19px;font-weight:900;white-space:nowrap}.tempoLine input{padding:0;accent-color:var(--cyan)}
+.controls{display:flex;flex-direction:column;gap:8px;background:#0e1725;border:1px solid #263851;border-radius:12px;padding:9px;flex-shrink:0}
+.row{display:flex;gap:6px;align-items:stretch}.btn{border:1px solid #435a77;background:linear-gradient(#253750,#142238);color:#f5f8ff;border-radius:7px;min-height:34px;padding:6px 9px;font-size:clamp(8px,1.3vw,11px);font-weight:900;letter-spacing:.3px;flex:1;white-space:nowrap}
+.btn.active{border-color:var(--cyan);box-shadow:inset 0 0 0 1px #48d9f577;background:#16445a}.btn.warm{border-color:#9c7139;color:#ffd18b}.btn.start{background:linear-gradient(#1b7957,#12513e);border-color:#43bd8b}.btn.stop{background:linear-gradient(#963b4b,#642331);border-color:#ff7182}
+.readout{display:flex;justify-content:space-between;align-items:center;color:#aebbd0;font:700 9px ui-monospace,monospace;padding:0 2px}
+.padrow{display:flex;gap:7px;flex-shrink:0}.pad{height:42px;border-radius:8px;border:1px solid #5d4d82;background:linear-gradient(#30264b,#17142b);color:#e4d8ff;font-weight:900;flex:1;font-size:10px}
+.keyboardWrap{margin-top:auto;min-height:105px;max-height:34vh;display:flex;flex-direction:column;background:#03060b;border:1px solid #34445a;border-radius:12px;padding:7px;overflow:hidden}
+.keyinfo{font:700 9px ui-monospace,monospace;color:#9eb0c8;padding:0 2px 6px;display:flex;justify-content:space-between}
+.keys{display:flex;gap:2px;flex:1;min-height:0;touch-action:none;user-select:none}
+.key{position:relative;flex:1;min-width:0;border-radius:0 0 6px 6px;background:linear-gradient(90deg,#d9e0e9,#fff 30%,#e7edf5);border:1px solid #778397;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;color:#283448;font-size:10px;font-weight:800;touch-action:none}
+.key.down{background:linear-gradient(#b8dce6,#64bfd0);transform:translateY(2px)}
+.key.black{z-index:2;flex:0 0 4.2%;height:62%;margin-left:-2.2%;margin-right:-2.2%;background:linear-gradient(90deg,#080b12,#283346 50%,#080b12);border:1px solid #020409;border-radius:0 0 4px 4px;color:#dce7f7;padding:0;align-items:flex-end;padding-bottom:5px;font-size:8px}
+.key.black.down{background:linear-gradient(#235c70,#102a38)}
+footer{display:flex;justify-content:space-between;gap:10px;color:#7789a3;font:8px ui-monospace,monospace;flex-shrink:0}
+@media (orientation:portrait){.app{overflow:auto;height:100dvh}.keyboardWrap{min-height:180px;max-height:27vh}.top{grid-template-columns:1fr 1fr}.top .panel:first-child{grid-column:span 2}.row{flex-wrap:wrap}.btn{min-width:54px}.padrow{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">GENOS <span style="color:var(--cyan)">MOBILE</span></div><div class="sub">ARRANGER WORKSTATION · iPHONE EDITION</div></div><div class="status" id="audioStatus">● SES MOTORU BEKLİYOR</div></header>
+<section class="top">
+ <div class="panel"><div class="kicker">RIGHT 1 · VOICE</div><select id="voice"><option value="piano">Concert Grand</option><option value="saz">Bağlama</option><option value="ney">Ney</option><option value="oud">Ud</option><option value="strings">Strings</option><option value="synth">Warm Synth</option><option value="organ">Drawbar Organ</option></select></div>
+ <div class="panel"><div class="kicker">STYLE · RİTİM</div><select id="style"><option value="turkish">Turkish Pop 4/4</option><option value="halay">Halay 2/4</option><option value="roman">Roman 9/8 (demo pulse)</option><option value="arabesk">Arabesk 4/4</option><option value="rock">Pop Rock 4/4</option></select></div>
+ <div class="panel"><div class="kicker">TEMPO</div><div class="tempoLine"><div class="bpm"><span id="bpm">110</span><small style="font-size:9px"> BPM</small></div><input id="tempo" type="range" min="50" max="220" value="110"></div></div>
+</section>
+<section class="controls">
+ <div class="row" id="variations">
+  <button class="btn warm" data-var="INTRO">INTRO</button><button class="btn active" data-var="MAIN A">MAIN A</button><button class="btn" data-var="MAIN B">MAIN B</button><button class="btn" data-var="MAIN C">MAIN C</button><button class="btn" data-var="MAIN D">MAIN D</button><button class="btn warm" data-var="ENDING">ENDING</button>
+ </div>
+ <div class="row">
+  <button class="btn warm" id="fill">FILL IN</button><button class="btn warm" id="break">BREAK</button><button class="btn start" id="start">▶ START</button><button class="btn" id="stop">■ STOP</button>
+ </div>
+ <div class="readout"><span id="variationLabel">MAIN A</span><span id="chord">AKOR: —</span><span id="bar">ÖLÇÜ: 1</span></div>
+</section>
+<div class="padrow"><button class="pad" data-pad="1">MULTI PAD 1</button><button class="pad" data-pad="2">MULTI PAD 2</button><button class="pad" data-pad="3">MULTI PAD 3</button><button class="pad" data-pad="4">MULTI PAD 4</button></div>
+<section class="keyboardWrap"><div class="keyinfo"><span>TOUCH KEYBOARD · 2 OCTAVES</span><span>SES: STEREO WEB AUDIO</span></div><div class="keys" id="keys"></div></section>
+<footer><span id="message">Ses için ekrana ilk dokunuşunu yap.</span><span>PROTOTİP v0.1 · SF2 / MULTISAMPLE SONRAKİ AŞAMA</span></footer>
+</div>
+<script>
+(()=> {
+ let ctx=null, master=null, playing=false, timer=null, step=0, bar=1, currentVar="MAIN A";
+ const activeNotes=new Map(), held=new Set();
+ const $=id=>document.getElementById(id);
+ function audio(){ if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.72;master.connect(ctx.destination)} if(ctx.state==="suspended")ctx.resume();$("audioStatus").textContent="● SES MOTORU AKTİF";$("message").textContent="Dokunmatik ses motoru hazır.";return ctx}
+ function freq(n){return 440*Math.pow(2,(n-69)/12)}
+ function voiceSound(n,vel=0.8,dur=null){
+  const c=audio(), now=c.currentTime, type=$("voice").value;
+  const g=c.createGain();g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(vel*.18,now+.012);
+  if(dur){g.gain.setTargetAtTime(.0001,now+dur,.12);g.connect(master);setTimeout(()=>{try{g.disconnect()}catch(e){}},(dur+1)*1000)}
+  else {g.connect(master);activeNotes.set(n,g)}
+  const o=c.createOscillator();o.type=type==="synth"?"sawtooth":type==="organ"?"square":"triangle";o.frequency.value=freq(n);
+  const filter=c.createBiquadFilter();filter.type="lowpass";filter.frequency.value=type==="ney"?1700:type==="saz"?3600:5200;
+  o.connect(filter);filter.connect(g);o.start(now);
+  if(type==="piano"||type==="saz"||type==="oud"){const o2=c.createOscillator();const g2=c.createGain();o2.type="sine";o2.frequency.value=freq(n)*2;g2.gain.value=.22; o2.connect(g2);g2.connect(g);o2.start(now);if(dur){o2.stop(now+dur+1)}}
+  if(dur)o.stop(now+dur+1); else activeNotes.set(n,{gain:g,osc:o});
+ }
+ function noteOff(n){const v=activeNotes.get(n);if(!v)return;const now=ctx.currentTime;v.gain.gain.cancelScheduledValues(now);v.gain.gain.setTargetAtTime(.0001,now,.09);try{v.osc.stop(now+.5)}catch(e){}activeNotes.delete(n)}
+ const notes=[60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84];
+ const names=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+ const keys=$("keys");
+ notes.forEach((n,i)=>{const el=document.createElement("div");el.className="key "+([1,3,6,8,10].includes(n%12)?"black":"");el.dataset.note=n;if(!el.classList.contains("black"))el.textContent=names[n%12];keys.appendChild(el)});
+ function press(el){const n=+el.dataset.note;if(held.has(n))return;held.add(n);el.classList.add("down");voiceSound(n);updateChord()}
+ function release(el){const n=+el.dataset.note;held.delete(n);el.classList.remove("down");noteOff(n);updateChord()}
+ keys.addEventListener("pointerdown",e=>{const el=e.target.closest(".key");if(!el)return;audio();el.setPointerCapture?.(e.pointerId);press(el)});
+ keys.addEventListener("pointerup",e=>{const el=e.target.closest(".key");if(el)release(el)});
+ keys.addEventListener("pointercancel",e=>{const el=e.target.closest(".key");if(el)release(el)});
+ keys.addEventListener("lostpointercapture",e=>{const el=e.target.closest(".key");if(el)release(el)});
+ function updateChord(){if(!held.size){$("chord").textContent="AKOR: —";return}const sorted=[...held].sort((a,b)=>a-b);const root=sorted[0]%12;$("chord").textContent="AKOR: "+names[root]+" · "+sorted.length+" NOT"}
+ $("tempo").addEventListener("input",e=>$("bpm").textContent=e.target.value);
+ document.querySelectorAll("[data-var]").forEach(b=>b.onclick=()=>{currentVar=b.dataset.var;$("variationLabel").textContent=currentVar;document.querySelectorAll("[data-var]").forEach(x=>x.classList.toggle("active",x===b));audio()});
+ function drum(kind,when){const c=audio(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(master);if(kind==="kick"){o.type="sine";o.frequency.setValueAtTime(130,when);o.frequency.exponentialRampToValueAtTime(42,when+.13);g.gain.setValueAtTime(.8,when);g.gain.exponentialRampToValueAtTime(.001,when+.16);o.start(when);o.stop(when+.17)}else{const len=Math.floor(c.sampleRate*.07),buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;const src=c.createBufferSource(),f=c.createBiquadFilter();f.type="highpass";f.frequency.value=kind==="snare"?1200:6500;src.buffer=buf;src.connect(f);f.connect(g);g.gain.setValueAtTime(kind==="snare"?.24:.12,when);g.gain.exponentialRampToValueAtTime(.001,when+.07);src.start(when)}}
+ function tick(){if(!playing)return;const c=audio(),bpm=+$("tempo").value,beat=60/bpm,style=$("style").value;const t=c.currentTime+.015;let pattern=style==="halay"?[0,2]:style==="roman"?[0,3,5,7]:[0,2,4,6];if(step%8===0)drum("kick",t);else if(step%8===4)drum("snare",t);if(pattern.includes(step%8))drum("hat",t);if(step%8===7){bar++;$("bar").textContent="ÖLÇÜ: "+bar}step=(step+1)%8;timer=setTimeout(tick,beat*500)}
+ $("start").onclick=()=>{audio();if(playing)return;playing=true;step=0;$("start").classList.add("active");$("message").textContent="Ritim demo çalıyor · "+$("style").selectedOptions[0].text;tick()};
+ $("stop").onclick=()=>{playing=false;clearTimeout(timer);$("start").classList.remove("active");$("message").textContent="Ritim durduruldu."};
+ $("fill").onclick=()=>{audio();drum("snare",ctx.currentTime);drum("hat",ctx.currentTime+.08);$("message").textContent="Fill In demo vuruşu."};
+ $("break").onclick=()=>{if(playing){playing=false;clearTimeout(timer);setTimeout(()=>{if(!playing){playing=true;tick()}},350)}};
+ document.querySelectorAll("[data-pad]").forEach(b=>b.onclick=()=>{audio();const id=+b.dataset.pad;const seq=id===1?[60,64,67]:id===2?[67,71,74]:id===3?[64,67,71]:[55,59,62];seq.forEach((n,i)=>voiceSound(n,0.65,i*.17+.28));$("message").textContent="Multi Pad "+id+" · demo"});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing){playing=false;clearTimeout(timer);$("message").textContent="Arka plana geçildi · ritim durdu."}});
+})();
+</script>
+</body></html>
